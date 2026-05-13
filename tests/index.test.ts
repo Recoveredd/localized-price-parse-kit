@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { parseLocalizedPrice, parseLocalizedPriceParts } from "../src/index.js";
+import {
+  isLocalizedPrice,
+  parseLocalizedPrice,
+  parseLocalizedPriceParts
+} from "../src/index.js";
+import type { ParseLocalizedPriceOptions } from "../src/index.js";
 
 describe("parseLocalizedPrice", () => {
   it("parses European prices with symbol, grouping, and comma decimals", () => {
@@ -85,5 +90,25 @@ describe("parseLocalizedPrice", () => {
 
     expect(result.ok).toBe(false);
     expect(result.issues.map((issue) => issue.code)).toContain("negative_not_allowed");
+  });
+
+  it("uses defaults when optional settings are explicitly undefined", () => {
+    const options = {
+      decimalSeparator: undefined,
+      allowNegative: undefined,
+      allowCurrencyCode: undefined,
+      maxFractionDigits: undefined
+    } as unknown as ParseLocalizedPriceOptions;
+    const result = parseLocalizedPrice("€1.234,56", options);
+
+    expect(result).toMatchObject({
+      ok: true,
+      decimal: "1234.56"
+    });
+  });
+
+  it("offers a boolean validation helper", () => {
+    expect(isLocalizedPrice("CHF 19.90")).toBe(true);
+    expect(isLocalizedPrice("free")).toBe(false);
   });
 });

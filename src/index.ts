@@ -35,6 +35,13 @@ export type ParseLocalizedPriceOptions = {
   maxFractionDigits?: number;
 };
 
+type ResolvedParseLocalizedPriceOptions = {
+  decimalSeparator: "." | "," | "auto";
+  allowNegative: boolean;
+  allowCurrencyCode: boolean;
+  maxFractionDigits: number;
+};
+
 export type ParseLocalizedPriceSuccess = {
   ok: true;
   input: string;
@@ -104,7 +111,7 @@ export function parseLocalizedPrice(
   options: ParseLocalizedPriceOptions = {}
 ): ParseLocalizedPriceResult {
   const normalizedInput = typeof input === "string" ? input : String(input ?? "");
-  const settings = { ...DEFAULT_OPTIONS, ...options };
+  const settings = resolveOptions(options);
   const issues: PriceParseIssue[] = [];
   const currency = detectCurrency(normalizedInput, settings.allowCurrencyCode);
   const separators: PriceSeparators = {};
@@ -181,6 +188,24 @@ export function parseLocalizedPriceParts(
 ): PriceAmountParts | null {
   const result = parseLocalizedPrice(input, options);
   return result.ok ? result.amount : null;
+}
+
+export function isLocalizedPrice(
+  input: unknown,
+  options: ParseLocalizedPriceOptions = {}
+): boolean {
+  return parseLocalizedPrice(input, options).ok;
+}
+
+function resolveOptions(
+  options: ParseLocalizedPriceOptions
+): ResolvedParseLocalizedPriceOptions {
+  return {
+    decimalSeparator: options.decimalSeparator ?? DEFAULT_OPTIONS.decimalSeparator,
+    allowNegative: options.allowNegative ?? DEFAULT_OPTIONS.allowNegative,
+    allowCurrencyCode: options.allowCurrencyCode ?? DEFAULT_OPTIONS.allowCurrencyCode,
+    maxFractionDigits: options.maxFractionDigits ?? DEFAULT_OPTIONS.maxFractionDigits
+  };
 }
 
 function detectCurrency(input: string, allowCurrencyCode: boolean | undefined): CurrencyInfo {

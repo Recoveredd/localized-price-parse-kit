@@ -3,7 +3,11 @@
 Parse localized price strings into structured decimal and currency parts.
 
 ```ts
-import { parseLocalizedPrice } from "localized-price-parse-kit";
+import {
+  isLocalizedPrice,
+  parseLocalizedPrice,
+  parseLocalizedPriceParts
+} from "localized-price-parse-kit";
 
 parseLocalizedPrice("€1.234,56");
 // {
@@ -36,10 +40,44 @@ npm install localized-price-parse-kit
 
 ## API
 
+### `parseLocalizedPrice(input, options?)`
+
+Returns a discriminated result instead of throwing:
+
 ```ts
-parseLocalizedPrice(input, options?)
-parseLocalizedPriceParts(input, options?)
+type ParseLocalizedPriceResult =
+  | {
+      ok: true;
+      input: string;
+      value: number;
+      decimal: string;
+      amount: PriceAmountParts;
+      currency: CurrencyInfo;
+      separators: PriceSeparators;
+      issues: [];
+    }
+  | {
+      ok: false;
+      input: string;
+      value: null;
+      decimal: null;
+      amount: null;
+      currency: CurrencyInfo;
+      separators: PriceSeparators;
+      issues: PriceParseIssue[];
+    };
 ```
+
+Use `decimal` for storage when precision matters. `value` is provided as a
+convenience JavaScript number for UI and lightweight calculations.
+
+### `parseLocalizedPriceParts(input, options?)`
+
+Returns only the parsed numeric parts, or `null` when validation fails.
+
+### `isLocalizedPrice(input, options?)`
+
+Returns `true` when the input can be parsed successfully.
 
 ### Options
 
@@ -70,3 +108,17 @@ parseLocalizedPrice("12,34,56").ok;
 ## Notes
 
 This is a small parser for common product, invoice, and ecommerce display prices. It is not a full CLDR implementation and does not infer locale-specific currency minor units.
+
+## Browser compatibility
+
+The core uses only strings, objects, arrays, numbers, and regular expressions.
+It has no runtime dependencies and no required Node APIs.
+
+## CLI
+
+No CLI is included. The package is meant to be embedded in import tools, forms,
+scrapers, ecommerce admin screens, and browser UIs.
+
+## License
+
+MPL-2.0
