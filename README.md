@@ -2,6 +2,10 @@
 
 Parse localized price strings into structured decimal and currency parts.
 
+## Demo
+
+[Try the interactive demo](https://packages.wasta-wocket.fr/localized-price-parse-kit/)
+
 ```ts
 import {
   isLocalizedPrice,
