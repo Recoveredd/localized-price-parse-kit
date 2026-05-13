@@ -2,6 +2,16 @@
   "name": "localized-price-parse-kit",
   "version": "0.1.0",
   "description": "Parse localized price strings into structured decimal and currency parts.",
+  "keywords": [
+    "price-parser",
+    "currency",
+    "localization",
+    "ecommerce",
+    "parser",
+    "typescript",
+    "browser",
+    "developer-tools"
+  ],
   "type": "module",
   "sideEffects": false,
   "license": "MPL-2.0",
