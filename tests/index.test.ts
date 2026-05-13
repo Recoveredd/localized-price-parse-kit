@@ -51,6 +51,17 @@ describe("parseLocalizedPrice", () => {
     });
   });
 
+  it("recognizes Swiss-style typographic apostrophe grouping", () => {
+    const result = parseLocalizedPrice("CHF 1’234.50");
+
+    expect(result).toMatchObject({
+      ok: true,
+      decimal: "1234.50",
+      currency: { symbol: "CHF", code: "CHF" },
+      separators: { decimal: ".", group: "apostrophe" }
+    });
+  });
+
   it("returns null parts for invalid input", () => {
     expect(parseLocalizedPriceParts("EUR")).toBeNull();
   });

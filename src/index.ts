@@ -234,7 +234,7 @@ function stripToNumberText(input: string): string {
   return input
     .replace(/[−-]/gu, "")
     .replace(/[\u00a0\u202f]/gu, " ")
-    .replace(/[^\d.,' ]/gu, "")
+    .replace(/[^\d.,'’ʼ ]/gu, "")
     .trim();
 }
 
@@ -285,7 +285,7 @@ function detectGroupSeparator(
 ): PriceSeparators["group"] | undefined {
   const withoutFraction = decimal ? text.slice(0, text.lastIndexOf(decimal)) : text;
   if (withoutFraction.includes(" ")) return "space";
-  if (withoutFraction.includes("'")) return "apostrophe";
+  if (hasApostropheGroupSeparator(withoutFraction)) return "apostrophe";
   if (withoutFraction.includes(".") && decimal !== ".") return ".";
   if (withoutFraction.includes(",") && decimal !== ",") return ",";
   return undefined;
@@ -311,12 +311,13 @@ function splitNumber(
 }
 
 function isGroupingValid(integerRaw: string, decimal: "." | "," | undefined): boolean {
-  const groupChars = [",", ".", " ", "'"].filter((char) => char !== decimal);
+  const groupChars = [",", ".", " ", "'", "’", "ʼ"].filter((char) => char !== decimal);
   const used = groupChars.filter((char) => integerRaw.includes(char));
   if (used.length === 0) {
     return true;
   }
-  if (used.length > 1) {
+  const normalizedUsed = new Set(used.map((char) => (isApostrophe(char) ? "apostrophe" : char)));
+  if (normalizedUsed.size > 1) {
     return false;
   }
 
@@ -334,6 +335,14 @@ function isGroupingValid(integerRaw: string, decimal: "." | "," | undefined): bo
   }
 
   return chunks.slice(1).every((chunk) => chunk.length === 3);
+}
+
+function hasApostropheGroupSeparator(value: string): boolean {
+  return [...value].some(isApostrophe);
+}
+
+function isApostrophe(value: string): boolean {
+  return value === "'" || value === "’" || value === "ʼ";
 }
 
 function trimLeadingZeroes(value: string): string {

@@ -22,7 +22,7 @@ parseLocalizedPrice("€1.234,56");
 
 ## Why
 
-Localized prices often arrive as display text: `€1.234,56`, `US$ 1,234.56`, `1 234,56 руб`, or `-$8,202.97`.
+Localized prices often arrive as display text: `€1.234,56`, `US$ 1,234.56`, `CHF 1’234.50`, `1 234,56 руб`, or `-$8,202.97`.
 
 This package returns a small structured result instead of only returning a JavaScript `number` or `NaN`:
 
@@ -100,6 +100,9 @@ parseLocalizedPrice("£1,234.56").decimal;
 
 parseLocalizedPrice("1 234,56 руб").currency;
 // { symbol: "руб", code: "RUB" }
+
+parseLocalizedPrice("CHF 1’234.50").separators;
+// { decimal: ".", group: "apostrophe" }
 
 parseLocalizedPrice("12,34,56").ok;
 // false
