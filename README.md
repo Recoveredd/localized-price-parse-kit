@@ -1,6 +1,16 @@
 # localized-price-parse-kit
 
+[![License: MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/Recoveredd/localized-price-parse-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Recoveredd/localized-price-parse-kit/actions/workflows/ci.yml)
+
 Parse localized price strings into structured decimal and currency parts.
+
+## Package quality
+
+- TypeScript types are generated from the source.
+- ESM-only package marked as side-effect free for bundlers.
+- CI runs `npm ci`, `typecheck`, `build`, and `test`.
+- Tested on Node.js 20 and 22 with GitHub Actions.
 
 ## Demo
 
