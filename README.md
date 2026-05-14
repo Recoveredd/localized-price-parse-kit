@@ -1,5 +1,6 @@
 # localized-price-parse-kit
 
+[![npm version](https://img.shields.io/npm/v/localized-price-parse-kit.svg)](https://www.npmjs.com/package/localized-price-parse-kit)
 [![License: MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-blue.svg)](LICENSE)
 [![CI](https://github.com/Recoveredd/localized-price-parse-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Recoveredd/localized-price-parse-kit/actions/workflows/ci.yml)
 
